@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import DriverContacts from "@/components/common/driver-contacts";
 import DriverLocationNotice from "@/components/common/driver-location-notice";
+import DriverMessageDispatch from "@/components/common/driver-message-dispatch";
 import DriverPod from "@/components/common/driver-pod";
 import DriverRouteMap from "@/components/common/driver-route-map";
 import DriverStopAction from "@/components/common/driver-stop-action";
@@ -61,6 +62,7 @@ export default function DriverTripView({ owner, trip: served }: Props) {
                 <DriverStopAction trip={trip} action={nextAction(trip)} undoable={undoable} onRecord={(next, extra) => record(next, { ...extra, ...location.where() })} onUndo={undo} />
                 <div className="order-7">
                     <DriverContacts dispatch={trip.dispatch} />
+                    <DriverMessageDispatch loadId={trip.loadId} />
                 </div>
             </div>
         </div>

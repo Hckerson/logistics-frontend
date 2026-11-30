@@ -5,6 +5,7 @@ import LoadCoverage from "@/components/common/load-coverage";
 import LoadDocuments from "@/components/common/load-documents";
 import LoadHeader from "@/components/common/load-header";
 import LoadMoney from "@/components/common/load-money";
+import LoadConversation from "@/components/common/load-conversation";
 import LoadSections from "@/components/common/load-sections";
 import LoadShare from "@/components/common/load-share";
 import LoadStops from "@/components/common/load-stops";
@@ -46,6 +47,7 @@ export default async function LoadPage({ params, searchParams }: Props) {
                 money={<LoadMoney initial={load} />}
                 documents={<LoadDocuments initial={load} />}
                 timeline={<LoadTimeline initial={load} />}
+                conversation={<LoadConversation loadId={load.id} />}
             />
         </WorkspacePage>
     );
