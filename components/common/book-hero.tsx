@@ -30,7 +30,7 @@ export default function BookHero({ booking, trail }: Props) {
                 <StatusLabel {...loadStatusDisplay(booking.status === "Posted" ? "Posted" : "Booked")} />
             </div>
             <LaneLine origin={first.city} destination={last.city} progress={0} label={fillTemplate(DRIVER_COPY.trip.lane, { origin: first.city, destination: last.city })} />
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
                 <p className="text-text-secondary text-xs">
                     {booking.shipperName} · {booking.commodity}
                 </p>

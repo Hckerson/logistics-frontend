@@ -38,7 +38,7 @@ export default function FleetRoster({ initial }: Props) {
     const remove = (target: RosterRemoval) => setRemoval((current) => ({ open: true, target, key: current.key + 1 }));
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
             <FleetVehicles query={query} onQuery={setQuery} canEdit={canEdit} back={back} onEdit={edit} onRetire={(vehicle) => remove({ kind: "retire", vehicle })} />
             <FleetDrivers back={back} onDeactivate={(driver) => remove({ kind: "deactivate", driver })} />
             <FleetInvitations onRevoke={(invitation) => remove({ kind: "revoke", invitation })} />

@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { results: copy } = LOAD_BOARD_COPY;
-const GRID = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 sm:grid-cols-[minmax(0,2.2fr)_1fr_auto] lg:grid-cols-[minmax(0,2.2fr)_1fr_1fr_0.7fr_auto]";
+const GRID = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 sm:grid-cols-[minmax(0,2.2fr)_1fr_auto] lg:grid-cols-[minmax(0,2.2fr)_1fr_1fr_0.7fr_auto]";
 
 export default function LoadBoardResults({ items, more, pending, back, onMore }: Props) {
     return (

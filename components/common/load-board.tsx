@@ -59,7 +59,7 @@ export default function LoadBoard({ initial }: Props) {
     }, [draft, query, wide, view, initial.next, router]);
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
             {initial.next ? (
                 <Link href={initial.next} className={`${QUIET_LINK} inline-flex min-h-11 items-center gap-1.5 self-start`}>
                     <ArrowLeft aria-hidden className="size-4" />

@@ -69,7 +69,7 @@ export default function BookLoad({ initial, trail }: Props) {
         );
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
             <BookHero booking={booking} trail={trail} />
             <AccountStandingNotice capabilities={["book"]} />
             {booked ? <BookOutcome ref={outcome} booked={booked} /> : null}
@@ -83,11 +83,11 @@ export default function BookLoad({ initial, trail }: Props) {
                 </div>
             ) : null}
             {!booked && !taken ? (
-                <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-8">
+                <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-4">
                     <div className="order-2 lg:order-1">
                         <BookTerms booking={booking} />
                     </div>
-                    <div className="contents lg:sticky lg:top-6 lg:order-2 lg:flex lg:flex-col lg:gap-6">
+                    <div className="contents lg:sticky lg:top-6 lg:order-2 lg:flex lg:flex-col lg:gap-4">
                         <div className="order-1">
                             <BookChecks checks={booking.checks} />
                         </div>

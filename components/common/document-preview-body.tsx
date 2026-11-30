@@ -18,7 +18,7 @@ interface Props {
     alt: string;
 }
 
-const NOTE = "text-text-secondary py-10 text-center text-sm";
+const NOTE = "text-text-secondary py-6 text-center text-sm";
 
 export default function DocumentPreviewBody({ document, preview, name, alt }: Props) {
     const [refreshed, setRefreshed] = useState(false);
@@ -36,7 +36,7 @@ export default function DocumentPreviewBody({ document, preview, name, alt }: Pr
     if (failure?.errorClass === "not-found" || failure?.errorClass === "forbidden") return <p className={NOTE}>{copy.gone}</p>;
     if (failure || broken) {
         return (
-            <div className="flex flex-col items-center gap-3 py-10">
+            <div className="flex flex-col items-center gap-3 py-6">
                 <p role="alert" className="text-text-secondary text-sm">
                     {copy.failed}
                 </p>
@@ -55,7 +55,7 @@ export default function DocumentPreviewBody({ document, preview, name, alt }: Pr
     }
     if (!preview.data) {
         return (
-            <div className="flex flex-col gap-2 py-10">
+            <div className="flex flex-col gap-2 py-6">
                 <ProgressLine className="bg-border" />
                 <p aria-live="polite" className="text-text-muted text-center text-xs">
                     {slow ? copy.slow : copy.loading}
