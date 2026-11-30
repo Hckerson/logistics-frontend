@@ -99,3 +99,10 @@ export const REFRESH_MS = {
     counts: TIME_MS.minute,
     recommendations: 5 * TIME_MS.minute,
 } as const;
+
+export const POST_LOAD_ROUTE = appRoutes.postLoad();
+
+export const CUSTOM_QUOTE_PARAM = "custom";
+
+export const postLoadRoute = (lane: string, quote?: typeof CUSTOM_QUOTE_PARAM) =>
+    `${POST_LOAD_ROUTE}?lane=${encodeURIComponent(lane)}${quote ? `&quote=${quote}` : ""}`;

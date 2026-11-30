@@ -35,9 +35,9 @@ const TEXT: Record<TextField, { label: string; hint?: string; unit?: string; num
     poNumber: { label: FREIGHT_COPY.poNumber, hint: FREIGHT_COPY.poHint, max: POSTING.poNumber },
 };
 
-const PostFreightFields = withForm({
+export default withForm({
     ...freightFormOptions,
-    render: function Render({ form }) {
+    render: function PostFreightFields({ form }) {
         const announce = useAnnounce();
         const attempted = useStore(form.store, (state) => state.submissionAttempts > 0);
         const equipment = useStore(form.store, (state) => state.values.equipment);
@@ -141,5 +141,3 @@ const PostFreightFields = withForm({
         );
     },
 });
-
-export default PostFreightFields;

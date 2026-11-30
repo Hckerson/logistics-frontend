@@ -6,9 +6,9 @@ import WorkspacePage from "@/components/common/workspace-page";
 import ButtonLink from "@/components/ui/button-link";
 import { appRoutes } from "@/lib/app-routes";
 import { CAPABILITY_ROLES } from "@/lib/auth/capabilities";
-import { CUSTOM_QUOTE_PARAM } from "@/lib/constants";
 import { requireRoles } from "@/lib/auth/guards";
 import { POST_COPY } from "@/lib/data/loads/post-copy";
+import { CUSTOM_QUOTE_PARAM } from "@/lib/loads/constants";
 import { readFacilities, readPostStart } from "@/lib/loads/post-read";
 import { postSearchOf } from "@/lib/loads/post-start";
 

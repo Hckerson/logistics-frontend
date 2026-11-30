@@ -42,7 +42,7 @@ const morningOf = (date: string, timeZone: string) => {
 const pickupOn = (facility: FacilityOptionDto | null, date: string): StopEntry => {
     const stop = blankStop("pickup", facility?.id ?? null);
     const window = facility ? morningOf(date, facility.timeZone) : null;
-    return window && Date.parse(window.start) > Date.now() ? { ...stop, window } : stop;
+    return window && Date.parse(window.start) > new Date().getTime() ? { ...stop, window } : stop;
 };
 
 export const laneDraft = (raw: string, facilities: readonly FacilityOptionDto[]): PostDraft | null => {
