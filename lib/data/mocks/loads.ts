@@ -171,6 +171,10 @@ const CURRENT_LOADS: readonly MockLoadSpec[] = [
         ...northline, id: "HL-2JS6WD9H", status: "Posted", equipment: "flatbed", commodity: "Steel coil", weightLb: 44500, priceCents: 176000, payCents: 150000, ageHours: 2,
         stops: [{ facility: "den", type: "pickup", opensIn: 18 }, { facility: "oma", type: "delivery", opensIn: 27 }],
     },
+    {
+        ...northline, id: "HL-5TB8XN4R", status: "Posted", equipment: "dry-van", commodity: "Retail fixtures", weightLb: 38000, pallets: 24, priceCents: 480000, payCents: 408000, ageHours: 5,
+        stops: [{ facility: "lax", type: "pickup", opensIn: 34 }, { facility: "atl", type: "delivery", opensIn: 74 }],
+    },
 ];
 
 export const MOCK_LOADS: readonly MockLoadSpec[] = [...CURRENT_LOADS, ...MOCK_LOAD_HISTORY];

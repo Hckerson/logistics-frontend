@@ -1,4 +1,4 @@
-import type { FacilityOptionDto } from "@/lib/contract/schemas";
+import type { FacilityOptionDto, FleetPlaceDto } from "@/lib/contract/schemas";
 import { LOAD_COPY } from "@/lib/data/loads/copy";
 import { LANE_COPY, POST_COPY } from "@/lib/data/loads/post-copy";
 import { FREIGHT_COPY } from "@/lib/data/loads/post-freight-copy";
@@ -48,4 +48,13 @@ export const reviewGroups = (lane: LaneEntries, freight: FreightEntries, facilit
     { step: "freight", title: POST_COPY.steps.freight, aside: null, rows: freightRows(freight) },
 ];
 
-export const strategyRow: ReviewRow = { term: REVIEW_COPY.strategyTerm, details: [REVIEW_COPY.strategy, REVIEW_COPY.strategyDetail] };
+const placeOf = (facilityId: string | null, facilities: readonly FacilityOptionDto[]): FleetPlaceDto | null => {
+    const facility = facilities.find((candidate) => candidate.id === facilityId);
+    return facility ? { city: facility.city, region: facility.region } : null;
+};
+
+export const laneEnds = ({ stops }: LaneEntries, facilities: readonly FacilityOptionDto[]) => {
+    const origin = placeOf(stops[0]?.facilityId ?? null, facilities);
+    const destination = placeOf(stops.at(-1)?.facilityId ?? null, facilities);
+    return origin && destination ? { origin, destination } : null;
+};

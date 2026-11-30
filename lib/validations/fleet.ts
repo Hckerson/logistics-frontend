@@ -32,7 +32,10 @@ export const unavailableSchema = truckUnavailableDtoSchema
     .extend({ note: z.string().trim().max(FLEET.noteMax).optional() })
     .refine(({ from, to }) => Date.parse(to) > Date.parse(from), { path: ["to"] });
 
-export const recommendationQuerySchema = z.object({ truck: z.string().min(1), from: z.string().min(1), to: z.string().min(1) });
+export const recommendationQuerySchema = z
+    .object({ truck: z.string().min(1), from: z.string().min(1), to: z.string().min(1) })
+    .partial()
+    .refine(({ truck, from, to }) => [truck, from, to].every(Boolean) || [truck, from, to].every((value) => value === undefined));
 
 export const fleetPlanEnvelopeSchema = enveloped(fleetPlanDtoSchema);
 export const fleetOptionsEnvelopeSchema = enveloped(fleetOptionsDtoSchema);

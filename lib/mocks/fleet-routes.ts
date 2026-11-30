@@ -2,8 +2,9 @@ import { routes } from "@/lib/contract/routes";
 import { pathOf } from "@/lib/mocks/match-route";
 import { assignLoad, fleetOptions } from "@/lib/mocks/fleet-assign";
 import { deactivateDriver, resendInvitation, revokeInvitation, roster } from "@/lib/mocks/fleet-drivers";
-import { endUnavailable, recommendations, setUnavailable } from "@/lib/mocks/fleet-availability";
+import { endUnavailable, setUnavailable } from "@/lib/mocks/fleet-availability";
 import { fleetPlan } from "@/lib/mocks/fleet-plan";
+import { recommendations } from "@/lib/mocks/fleet-recommendations";
 import { listVehicles, retireVehicle, saveVehicle } from "@/lib/mocks/fleet-vehicles";
 import type { MockHandler } from "@/lib/types";
 

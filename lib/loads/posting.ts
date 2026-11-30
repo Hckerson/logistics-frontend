@@ -7,7 +7,7 @@ import type { FreightEntries, LaneEntries, PostDraft, PostStep, Requirement, Sto
 
 export const POST_STEPS = ["lane", "freight", "quote", "review"] as const satisfies readonly PostStep[];
 
-export const POST_PARAMS = { step: "step", lane: "lane", from: "from", draft: "draft" } as const;
+export const POST_PARAMS = { step: "step", lane: "lane", from: "from", draft: "draft", quote: "quote" } as const;
 
 export const REQUIREMENTS = ["team", "liftgate", "tarps", "driverAssist"] as const satisfies readonly Requirement[];
 

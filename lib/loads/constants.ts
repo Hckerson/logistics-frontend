@@ -97,4 +97,5 @@ export const REFRESH_MS = {
     publicTracking: 2 * TIME_MS.minute,
     notifications: TIME_MS.minute,
     counts: TIME_MS.minute,
+    recommendations: 5 * TIME_MS.minute,
 } as const;

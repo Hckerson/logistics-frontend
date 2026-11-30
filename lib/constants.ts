@@ -54,7 +54,9 @@ export const helpArticleRoute = appRoutes.helpArticle;
 
 export const POST_LOAD_ROUTE = appRoutes.postLoad();
 
-export const postLoadRoute = (lane: string, quote?: "custom") =>
+export const CUSTOM_QUOTE_PARAM = "custom";
+
+export const postLoadRoute = (lane: string, quote?: typeof CUSTOM_QUOTE_PARAM) =>
     `${POST_LOAD_ROUTE}?lane=${encodeURIComponent(lane)}${quote ? `&quote=${quote}` : ""}`;
 
 export const supportRoute = (context: SupportContext) => {

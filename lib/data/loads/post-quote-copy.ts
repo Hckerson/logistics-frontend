@@ -45,9 +45,6 @@ export const REVIEW_COPY = {
     groups: { lane: "Lane and schedule", freight: "Freight and equipment", quote: "Price", strategy: "Tender" },
     edit: "Edit {step}",
     stops: "{count} stops",
-    strategyTerm: "Offered to",
-    strategy: "Open market, book now",
-    strategyDetail: "Carriers on the load board can book it at your price as soon as it posts.",
     temperature: "{min} °F to {max} °F",
     noPrice: "Get a price before you post.",
     note: "Note for the approver",
@@ -60,7 +57,7 @@ export const REVIEW_COPY = {
     confirm: {
         kicker: "Post a load",
         title: "Post this load?",
-        posted: "It goes live on the load board at {amount}, open to book now. The price holds until {time}.",
+        posted: "It posts at {amount} and the price holds until {time}. {tender}",
         approval: "It goes to {approvers} for approval at {amount}. They need to decide by {time}.",
         nobody: "It waits for approval at {amount}, but nobody in your organisation can approve it yet. The price holds until {time}.",
         cancel: "Not yet",

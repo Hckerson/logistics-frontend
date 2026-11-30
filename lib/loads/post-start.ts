@@ -21,6 +21,7 @@ export const postSearchOf = (search: Search) => {
         lane: single(search, POST_PARAMS.lane),
         from: single(search, POST_PARAMS.from),
         draft: single(search, POST_PARAMS.draft),
+        quote: single(search, POST_PARAMS.quote),
     };
 };
 
