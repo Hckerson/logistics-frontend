@@ -6,6 +6,7 @@ import WorkspacePage from "@/components/common/workspace-page";
 import ButtonLink from "@/components/ui/button-link";
 import { appRoutes } from "@/lib/app-routes";
 import { CAPABILITY_ROLES } from "@/lib/auth/capabilities";
+import { CUSTOM_QUOTE_PARAM } from "@/lib/constants";
 import { requireRoles } from "@/lib/auth/guards";
 import { POST_COPY } from "@/lib/data/loads/post-copy";
 import { readFacilities, readPostStart } from "@/lib/loads/post-read";
@@ -22,6 +23,7 @@ export default async function PostLoadPage({ searchParams }: Props) {
     const search = await searchParams;
     const facilities = await readFacilities();
     const start = await readPostStart(search, facilities);
+    const wanted = postSearchOf(search);
 
     return (
         <WorkspacePage>
@@ -30,7 +32,7 @@ export default async function PostLoadPage({ searchParams }: Props) {
                     {POST_COPY.shipments}
                 </ButtonLink>
             </WorkspaceHeading>
-            <PostLoad userId={user.id} start={start} requested={postSearchOf(search).step} facilities={facilities} />
+            <PostLoad userId={user.id} start={start} requested={wanted.step} custom={wanted.quote === CUSTOM_QUOTE_PARAM} facilities={facilities} />
         </WorkspacePage>
     );
 }

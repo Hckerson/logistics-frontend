@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Renew } from "@carbon/icons-react";
+import CustomQuote from "@/components/common/custom-quote";
 import PostProblemNotice from "@/components/common/post-problem-notice";
 import PostQuotePanel from "@/components/common/post-quote-panel";
 import PostStepFrame from "@/components/common/post-step-frame";
@@ -12,24 +13,29 @@ import { QUOTE_COPY } from "@/lib/data/loads/post-quote-copy";
 import { ERROR_COPY, LOADING_ANNOUNCE_MS, LOADING_SLOW_MS } from "@/lib/errors/constants";
 import type { PostFlow } from "@/lib/hooks/use-post-flow";
 import { useQuote } from "@/lib/hooks/use-post-load";
+import { useQuoteRequests } from "@/lib/hooks/use-quote-requests";
+import { customQuoteOf, reasonFor, unpricedReason } from "@/lib/loads/custom-quote";
 import { useSlow } from "@/lib/hooks/use-slow";
 import { quoteProblem } from "@/lib/loads/post-failures";
 import { POSTING } from "@/lib/loads/posting";
-import type { PostFix, PostProblem } from "@/lib/types";
+import type { PostFix, PostProblem, QuoteRequestReason } from "@/lib/types";
 import { formatMoney } from "@/lib/utils/currency";
 import { fillTemplate } from "@/lib/utils/fill-template";
 
 interface Props {
     flow: PostFlow;
     live: boolean;
+    custom: boolean;
 }
 
-export default function PostQuoteStep({ flow, live }: Props) {
+export default function PostQuoteStep({ flow, live, custom }: Props) {
     const { draft } = flow;
     const quoting = useQuote();
     const announce = useAnnounce();
     const [problem, setProblem] = useState<PostProblem | null>(null);
     const [previousCents, setPreviousCents] = useState<number | null>(null);
+    const [unpriced, setUnpriced] = useState<QuoteRequestReason | null>(null);
+    const operationsPriced = customQuoteOf(useQuoteRequests(draft.draftId).data, draft.quote) !== null;
     const asked = useRef(false);
     const pending = quoting.isPending;
     const announced = useSlow(pending, LOADING_ANNOUNCE_MS);
@@ -39,6 +45,7 @@ export default function PostQuoteStep({ flow, live }: Props) {
     const request = async () => {
         if (!draft.draftId) return;
         setProblem(null);
+        setUnpriced(null);
         if (draft.quote) setPreviousCents(draft.quote.price.totalCents);
         try {
             const quote = await quoting.mutateAsync({ draftId: draft.draftId, version: draft.version });
@@ -47,6 +54,7 @@ export default function PostQuoteStep({ flow, live }: Props) {
         } catch (error) {
             flow.watch(error);
             setProblem(quoteProblem(error, draft.lane, new Date().getTime()));
+            setUnpriced(unpricedReason(error, draft.lane, new Date().getTime()));
         }
     };
 
@@ -86,10 +94,22 @@ export default function PostQuoteStep({ flow, live }: Props) {
             {draft.quote ? (
                 <>
                     <PostQuotePanel quote={draft.quote} live={live} previousCents={previousCents} />
-                    <Button tone="outline" size="sm" icon={Renew} pending={pending} pendingLabel={QUOTE_COPY.requoting} onPress={() => void request()} className="self-start">
-                        {QUOTE_COPY.requote}
-                    </Button>
+                    {operationsPriced ? null : (
+                        <Button tone="outline" size="sm" icon={Renew} pending={pending} pendingLabel={QUOTE_COPY.requoting} onPress={() => void request()} className="self-start">
+                            {QUOTE_COPY.requote}
+                        </Button>
+                    )}
                 </>
+            ) : null}
+            {draft.draftId && !pending ? (
+                <CustomQuote
+                    draftId={draft.draftId}
+                    version={draft.version}
+                    quote={draft.quote}
+                    reason={reasonFor(draft.quote, unpriced)}
+                    intent={custom}
+                    onPriced={(quote) => flow.dispatch({ type: "quoted", quote })}
+                />
             ) : null}
         </PostStepFrame>
     );

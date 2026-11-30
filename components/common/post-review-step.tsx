@@ -7,6 +7,7 @@ import PostProblemNotice from "@/components/common/post-problem-notice";
 import PostQuotePanel from "@/components/common/post-quote-panel";
 import PostReviewSummary from "@/components/common/post-review-summary";
 import PostStepFrame from "@/components/common/post-step-frame";
+import PostTenderChoice from "@/components/common/post-tender-choice";
 import { useAnnounce } from "@/components/providers/announcer-provider";
 import ConfirmDialog from "@/components/ui/confirm-dialog";
 import { appRoutes } from "@/lib/app-routes";
@@ -14,10 +15,12 @@ import type { FacilityOptionDto } from "@/lib/contract/schemas";
 import { REVIEW_COPY } from "@/lib/data/loads/post-quote-copy";
 import type { PostFlow } from "@/lib/hooks/use-post-flow";
 import { usePostLoad } from "@/lib/hooks/use-post-load";
+import { useTenderRules } from "@/lib/hooks/use-tender-rules";
 import { postProblem } from "@/lib/loads/post-failures";
-import { reviewGroups, strategyRow } from "@/lib/loads/post-review";
+import { laneEnds, reviewGroups } from "@/lib/loads/post-review";
 import { heldTime, POSTING } from "@/lib/loads/posting";
-import type { PostFix, PostProblem } from "@/lib/types";
+import { defaultStrategy, ruleForLane, tenderDetail } from "@/lib/tenders/view";
+import type { PostFix, PostProblem, TenderStrategy } from "@/lib/types";
 import { formatMoney } from "@/lib/utils/currency";
 import { fillTemplate } from "@/lib/utils/fill-template";
 import { postNoteSchema } from "@/lib/validations/posting";
@@ -41,6 +44,11 @@ export default function PostReviewStep({ flow, facilities, live }: Props) {
     const [note, setNote] = useState("");
     const [confirming, setConfirming] = useState(false);
     const [problem, setProblem] = useState<PostProblem | null>(null);
+    const [picked, setPicked] = useState<TenderStrategy | null>(null);
+    const rules = useTenderRules();
+    const ends = laneEnds(draft.lane, facilities);
+    const rule = ends ? ruleForLane(rules.data ?? [], ends.origin, ends.destination) : null;
+    const strategy = picked ?? defaultStrategy(rule);
     const approval = quote?.approval.required ?? false;
     const noteError = postNoteSchema.safeParse(note).success ? undefined : fillTemplate(REVIEW_COPY.noteLong, { max: String(POSTING.note) });
     const busy = posting.isPending || posting.isSuccess;
@@ -51,7 +59,7 @@ export default function PostReviewStep({ flow, facilities, live }: Props) {
         try {
             const result = await posting.mutateAsync({
                 draftId: draft.draftId,
-                input: { version: draft.version, quoteId: quote.id, idempotencyKey, note: approval ? note.trim() || null : null },
+                input: { version: draft.version, quoteId: quote.id, idempotencyKey, note: approval ? note.trim() || null : null, strategy },
             });
             flow.finish();
             announce({ message: fillTemplate(REVIEW_COPY.done[result.status], { load: result.loadId }) });
@@ -65,7 +73,12 @@ export default function PostReviewStep({ flow, facilities, live }: Props) {
 
     const fix = (next: Exclude<PostFix, "onboarding">) => (next === "retry" ? setConfirming(true) : flow.go(next));
 
-    const terms = quote && { amount: formatMoney(quote.price.totalCents, quote.price.currency), time: heldTime(quote.validUntil), approvers: quote.approval.approvers.join(", ") };
+    const terms = quote && {
+        amount: formatMoney(quote.price.totalCents, quote.price.currency),
+        time: heldTime(quote.validUntil),
+        approvers: quote.approval.approvers.join(", "),
+        tender: tenderDetail(rule, strategy),
+    };
     const consequence = !terms ? "" : !approval ? confirm.posted : quote?.approval.approvers.length ? confirm.approval : confirm.nobody;
 
     return (
@@ -87,7 +100,9 @@ export default function PostReviewStep({ flow, facilities, live }: Props) {
             <PostReviewSummary title={REVIEW_COPY.groups.quote} rows={[]} step="quote" onEdit={flow.go}>
                 {quote ? <PostQuotePanel quote={quote} live={live} previousCents={null} /> : <p className="text-text-secondary text-sm">{REVIEW_COPY.noPrice}</p>}
             </PostReviewSummary>
-            <PostReviewSummary title={REVIEW_COPY.groups.strategy} rows={[strategyRow]} />
+            <PostReviewSummary title={REVIEW_COPY.groups.strategy} rows={[]}>
+                <PostTenderChoice rule={rule} value={strategy} onChange={setPicked} />
+            </PostReviewSummary>
             {approval ? (
                 <AreaField
                     id={noteId}

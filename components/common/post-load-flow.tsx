@@ -23,6 +23,7 @@ interface Props {
     userId: string;
     start: PostStart;
     requested: PostStep | null;
+    custom: boolean;
     facilities: readonly FacilityOptionDto[];
 }
 
@@ -33,7 +34,7 @@ const MARKS = [
 
 const PHONE_STOPS = 2;
 
-export default function PostLoadFlow({ userId, start, requested, facilities }: Props) {
+export default function PostLoadFlow({ userId, start, requested, custom, facilities }: Props) {
     const flow = usePostFlow(userId, start, requested);
     const { draft, step, notice } = flow;
     const { live } = useDeadlineAlerts({ deadline: draft.quote?.validUntil ?? null, marks: MARKS, expired: QUOTE_COPY.announce.expired });
@@ -53,7 +54,7 @@ export default function PostLoadFlow({ userId, start, requested, facilities }: P
     const steps = {
         lane: <PostLaneStep flow={flow} facilities={facilities} />,
         freight: <PostFreightStep flow={flow} />,
-        quote: <PostQuoteStep flow={flow} live={live} />,
+        quote: <PostQuoteStep flow={flow} live={live} custom={custom} />,
         review: <PostReviewStep flow={flow} facilities={facilities} live={live} />,
     } satisfies Record<PostStep, ReactNode>;
 
