@@ -8,6 +8,7 @@ import BookOutcome from "@/components/common/book-outcome";
 import BookSigning from "@/components/common/book-signing";
 import BookSimilar from "@/components/common/book-similar";
 import BookTerms from "@/components/common/book-terms";
+import CarrierBid from "@/components/common/carrier-bid";
 import ButtonLink from "@/components/ui/button-link";
 import { useAnnounce } from "@/components/providers/announcer-provider";
 import { appRoutes } from "@/lib/app-routes";
@@ -100,6 +101,9 @@ export default function BookLoad({ initial, trail }: Props) {
                                 nameRejected={failure?.errorClass === "validation"}
                                 onBook={onBook}
                             />
+                        </div>
+                        <div className="order-4">
+                            <CarrierBid loadId={booking.loadId} timeZone={pickup.timeZone} />
                         </div>
                     </div>
                 </div>

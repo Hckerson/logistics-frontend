@@ -3,6 +3,7 @@ import Link from "next/link";
 import LaneLabel from "@/components/common/lane-label";
 import { appRoutes } from "@/lib/app-routes";
 import type { LoadBoardItemDto } from "@/lib/contract/schemas";
+import { CARRIER_BID_COPY } from "@/lib/data/bids/carrier-copy";
 import { LOAD_BOARD_COPY } from "@/lib/data/load-board/copy";
 import { LOAD_COPY } from "@/lib/data/loads/copy";
 import { withBack } from "@/lib/navigation/back";
@@ -26,12 +27,13 @@ export default function LoadBoardRow({ item, grid, back }: Props) {
     const pickup = `${dayName(item.pickupStart, item.timeZone)} ${shortTime(item.pickupStart, item.timeZone)}`;
     const equipment = LOAD_COPY.equipment[item.equipment];
     const href = withBack(appRoutes.bookLoad(item.loadId), back);
+    const marker = item.myBid ? fillTemplate(CARRIER_BID_COPY.marker, { amount: formatMoney(item.myBid.amountCents, item.currency), state: CARRIER_BID_COPY.markerState[item.myBid.state] }) : null;
 
     return (
         <li className="border-border border-b">
             <Link
                 href={href}
-                aria-label={fillTemplate(copy.row, {
+                aria-label={[fillTemplate(copy.row, {
                     origin: `${item.origin.city}, ${item.origin.region}`,
                     destination: `${item.destination.city}, ${item.destination.region}`,
                     pickup,
@@ -40,7 +42,9 @@ export default function LoadBoardRow({ item, grid, back }: Props) {
                     pay,
                     rpm,
                     deadhead: item.deadheadMiles === null ? "" : fillTemplate(copy.deadhead, { miles: grouped(item.deadheadMiles) }),
-                })}
+                }), marker]
+                    .filter(Boolean)
+                    .join(" ")}
                 className={clsx(grid, "group hover:bg-background-muted/60 min-h-16 py-3 transition-colors", FOCUS_RING)}
             >
                 <span className="flex min-w-0 flex-col gap-1">
@@ -50,6 +54,7 @@ export default function LoadBoardRow({ item, grid, back }: Props) {
                     <span className="text-text-muted truncate font-mono text-xs">
                         {item.loadId} · {grouped(item.miles)} mi · {item.commodity}
                     </span>
+                    {marker ? <span className={clsx("truncate text-xs", item.myBid?.state === "Countered" ? "text-accent" : "text-text-secondary")}>{marker}</span> : null}
                 </span>
                 <span className="text-text-secondary hidden text-sm sm:block">{pickup}</span>
                 <span className="text-text-secondary hidden text-sm lg:block">
